@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiYao's Markdown Editor</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="shell/shell.css" />
+  </head>
+  <body>
+    <div title="Markdown 应用" class="app-container">
+      <div class="main-section">
+        <!--活动栏：垂直图标按钮-->
+        <div title="侧边栏" class="sidebar">
+          <button title="资源管理器" class="sidebar-btn" data-js="explorer-btn" data-id="explorer">
+            <svg class="icon bar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+            </svg>
+          </button>
+          <button title="搜索" class="sidebar-btn" data-js="search-btn" data-id="search">
+            <svg class="icon bar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" />
+            </svg>
+          </button>
+          <button title="导出" class="sidebar-btn" data-js="export-btn" data-id="export">
+            <svg class="icon bar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+          <button title="设置" class="sidebar-btn" data-js="settings-btn" data-id="settings">
+            <svg class="icon bar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M14 17H5" />
+              <path d="M19 7h-9" />
+              <circle cx="17" cy="17" r="3" />
+              <circle cx="7" cy="7" r="3" />
+            </svg>
+          </button>
+        </div>
+        <!--活动面板-->
+        <div title="侧边栏内容面板" class="sidebar-content">
+          <!--文件面板-->
+          <div title="资源管理器面板" class="panel" data-id="explorer">
+            <div class="panel-header">
+              <h3>资源管理器</h3>
+            </div>
+            <div class="panel-toolbar">
+              <button title="打开文件" class="explorerPanel-btn ghost-btn" data-js="explorer-openfile">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M12 7v14" />
+                  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                </svg>
+              </button>
+              <button title="新建文件" class="explorerPanel-btn ghost-btn" data-js="explorer-newfile">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+                  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                  <path d="M9 15h6" />
+                  <path d="M12 18v-6" />
+                </svg>
+              </button>
+              <button title="新建文件夹" class="explorerPanel-btn ghost-btn" data-js="explorer-newfolder">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M12 10v6" />
+                  <path d="M9 13h6" />
+                  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                </svg>
+              </button>
+              <button title="刷新" class="explorerPanel-btn ghost-btn" data-js="explorer-refresh">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                  <path d="M16 16h5v5" />
+                </svg>
+              </button>
+            </div>
+            <div class="explorer-list" data-js="explorer-list"></div>
+          </div>
+          <!--搜索面板-->
+          <div title="搜索面板" class="panel" data-id="search">
+            <div class="panel-header">
+              <h3>搜索</h3>
+            </div>
+            <div class="panel-toolbar">
+              <input class="input input--ghost" type="text" placeholder="输入关键字" data-js="search-input" />
+              <button class="ghost-btn" data-js="search-run">搜索</button>
+            </div>
+            <div class="explorer-list" data-js="search-result">
+              <div class="explorer-item" data-type="result">
+                <span class="explorer-item__icon">🔍</span>
+                <span class="explorer-item__name">示例结果：match.md</span>
+              </div>
+            </div>
+          </div>
+          <!--导出面板-->
+          <div title="导出面板" class="panel" data-id="export">
+            <div class="panel-header">
+              <h3>导出</h3>
+            </div>
+            <div class="export-grid">
+              <button class="ghost-btn" data-js="export-md">导出 Markdown</button>
+              <button class="ghost-btn" data-js="export-html">导出 HTML</button>
+              <button class="ghost-btn" data-js="export-pdf">导出 PDF</button>
+            </div>
+            <div class="panel-toolbar" style="margin-top: 12px">
+              <label class="switch">
+                <input type="checkbox" data-js="export-include-style" />
+                <span class="switch-slider"></span>
+                <span class="switch-label">内嵌样式</span>
+              </label>
+              <label class="switch">
+                <input type="checkbox" data-js="export-auto-open" />
+                <span class="switch-slider"></span>
+                <span class="switch-label">导出后打开</span>
+              </label>
+            </div>
+          </div>
+          <!--设置面板-->
+          <div title="设置面板" class="panel" data-id="settings">
+            <div class="panel-header">
+              <h3>设置</h3>
+            </div>
+            <div class="settings-list">
+              <label class="settings-row">
+                <span class="settings-label">主题</span>
+                <select class="input" data-js="settings-theme">
+                  <option value="light">浅色</option>
+                  <option value="dark">深色</option>
+                </select>
+              </label>
+              <label class="settings-row">
+                <span class="settings-label">字体大小</span>
+                <input class="input" type="number" min="10" max="32" value="14" data-js="settings-font-size" />
+              </label>
+              <label class="settings-row">
+                <span class="settings-label">自动保存</span>
+                <label class="switch">
+                  <input type="checkbox" data-js="settings-autosave" />
+                  <span class="switch-slider"></span>
+                </label>
+              </label>
+            </div>
+          </div>
+        </div>
+        <!--左右分区-->
+        <div class="main-area">
+          <div class="main-toolbar" data-js="main-toolbar">
+            <button title="保存" class="main-toolbar-btn ghost-btn" data-js="save-btn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+                <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+              </svg>
+            </button>
+            <button title="撤销" class="main-toolbar-btn ghost-btn" data-js="undo-btn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M9 14 4 9l5-5" />
+                <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+              </svg>
+            </button>
+            <button title="重做" class="main-toolbar-btn ghost-btn" data-js="redo-btn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="m15 14 5-5-5-5" />
+                <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" />
+              </svg>
+            </button>
+            <button title="格式化" class="main-toolbar-btn ghost-btn" data-js="format-btn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M4 14h6" />
+                <path d="M4 2h10" />
+                <rect x="4" y="18" width="16" height="4" rx="1" />
+                <rect x="4" y="6" width="16" height="4" rx="1" />
+              </svg>
+            </button>
+            <button title="刷新预览" class="main-toolbar-btn ghost-btn" data-js="refresh-btn">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+            </button>
+          </div>
+          <div class="main-workspace">
+            <div class="editor-area" data-js="editor-pane">
+              <div class="pane-title">文件名称</div>
+              <div class="pane-body editor-body">
+                <textarea class="editor-input" placeholder="在此输入 Markdown..." data-js="editor-input"></textarea>
+              </div>
+            </div>
+            <div class="splitter" data-js="splitter"></div>
+            <div class="preview-area" data-js="preview-pane">
+              <div class="pane-title">预览</div>
+              <div class="pane-body preview-body">
+                <div class="preview-surface" data-js="preview-output">
+                  <p class="muted">预览内容将在此显示</p>
+                  <h3>示例代码</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--底部状态栏-->
+      <div class="status-bar" data-js="status-bar">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="m5 8 6 6" />
+          <path d="m4 14 6-6 2-3" />
+          <path d="M2 5h12" />
+          <path d="M7 2h1" />
+          <path d="m22 22-5-10-5 10" />
+          <path d="M14 18h6" />
+        </svg>
+      </div>
+    </div>
+    <script src="preload.js"></script>
+    <script src="shell/shell.js"></script>
+  </body>
+</html>

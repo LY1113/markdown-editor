@@ -1,0 +1,147 @@
+/* 可拖拽边框区域 */
+.resize-handle {
+  position: fixed;
+  background: transparent;
+  z-index: 9999;
+}
+
+/* 边缘区域 */
+
+.resize-handle--top {
+  left: 0;
+  right: 0;
+  height: 6px;
+  top: 0;
+  cursor: ns-resize;
+}
+
+.resize-handle--bottom {
+  left: 0;
+  right: 0;
+  height: 6px;
+  bottom: 0;
+  cursor: ns-resize;
+}
+
+.resize-handle--left {
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  left: 0;
+  cursor: ew-resize;
+}
+
+.resize-handle--right {
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  right: 0;
+  cursor: ew-resize;
+}
+
+/* 角落区域（覆盖边缘，优先级更高） */
+
+.resize-handle--top-left {
+  width: 10px;
+  height: 10px;
+  top: 0;
+  left: 0;
+  cursor: nw-resize;
+}
+
+.resize-handle--top-right {
+  width: 10px;
+  height: 10px;
+  top: 0;
+  right: 0;
+  cursor: ne-resize;
+}
+
+.resize-handle--bottom-left {
+  width: 10px;
+  height: 10px;
+  bottom: 0;
+  left: 0;
+  cursor: sw-resize;
+}
+
+.resize-handle--bottom-right {
+  width: 10px;
+  height: 10px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+/* 顶部控制栏 */
+
+.app-bar {
+  position: fixed; /* 固定在顶部 */
+  top: 0;
+  left: 0;
+  right: 0; /* 撑满整个视口宽度 */
+  height: var(--titlebar-height); /* 设置高度 */
+  background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 60%, #e8eef7 100%);
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: space-between; /* 标题靠左，按钮靠右 */
+  padding: 0 0 0 10px; /* 左右内边距 */
+  user-select: none; /* 防止拖拽标题栏时选中文本 */
+  z-index: 1000; /* 确保标题栏在其他内容之上 */
+  cursor: move; /* 表示可拖拽 */
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12), 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+
+.app-title {
+  font-weight: bold;
+  font-size: 14px; /* 调整字体大小 */
+  color: var(--text-main); /* 调整文字颜色 */
+  /* 可能需要 flex: 1; 如果右侧控件不存在且想让标题占满剩余空间 */
+  letter-spacing: 0.3px;
+}
+
+.window-controls {
+  display: flex;
+}
+
+.window-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  padding: 0; /* 移除默认内边距 */
+  transition: background-color 0.2s ease;
+  background: transparent;
+  background-color: transparent;
+}
+
+.window-btn--minimize:hover {
+  background-color: var(--surface);
+}
+
+.window-btn--maximize:hover {
+  background-color: var(--surface);
+}
+
+.window-btn--close:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+}
+
+/* 可选：处理按钮按下效果 */
+.window-btn:active {
+  transform: scale(0.95); /* 点击时稍微缩小 */
+}
+
+.window-btn svg {
+  stroke: currentColor;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.window-btn:hover svg {
+  opacity: 1;
+}
